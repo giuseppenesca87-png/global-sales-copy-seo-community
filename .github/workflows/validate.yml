@@ -1,0 +1,75 @@
+name: Validate Community skill
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Compile helpers
+        run: >-
+          python3 -m py_compile
+          scripts/install.py
+          skill/global-sales-copy-seo-community/scripts/*.py
+
+      - name: Validate package and anti-leak gate
+        run: python3 skill/global-sales-copy-seo-community/scripts/validate_skill.py
+
+      - name: Validate behavioral fixtures
+        run: python3 skill/global-sales-copy-seo-community/scripts/run_evals.py
+
+      - name: Test isolated Codex and Claude installation
+        run: |
+          TEST_HOME="$RUNNER_TEMP/community-home"
+          python3 scripts/install.py --home "$TEST_HOME" --dry-run
+          python3 scripts/install.py --home "$TEST_HOME"
+          python3 scripts/install.py --home "$TEST_HOME" --check
+
+      - name: Verify unmanaged paths are not overwritten
+        run: |
+          CONFLICT_HOME="$RUNNER_TEMP/conflict-home"
+          mkdir -p "$CONFLICT_HOME/.agents/skills/global-sales-copy-seo-community"
+          touch "$CONFLICT_HOME/.agents/skills/global-sales-copy-seo-community/user-file"
+          if python3 scripts/install.py --home "$CONFLICT_HOME" --runtime codex; then
+            echo "Installer unexpectedly overwrote an unmanaged path."
+            exit 1
+          fi
+          test -f "$CONFLICT_HOME/.agents/skills/global-sales-copy-seo-community/user-file"
+
+      - name: Reject source-tree symlinks
+        run: |
+          SYMLINK_ROOT="$RUNNER_TEMP/symlink-source"
+          mkdir -p "$SYMLINK_ROOT"
+          cp -R skill/global-sales-copy-seo-community "$SYMLINK_ROOT/global-sales-copy-seo-community"
+          ln -s /etc/hosts "$SYMLINK_ROOT/global-sales-copy-seo-community/external-file"
+          if python3 scripts/install.py \
+            --source "$SYMLINK_ROOT/global-sales-copy-seo-community" \
+            --home "$RUNNER_TEMP/symlink-home"; then
+            echo "Installer unexpectedly accepted a source-tree symlink."
+            exit 1
+          fi
+
+      - name: Reject case-variant private filenames
+        run: |
+          LEAK_ROOT="$RUNNER_TEMP/leak-copy"
+          cp -R . "$LEAK_ROOT"
+          touch "$LEAK_ROOT/skill/global-sales-copy-seo-community/EXPERT-REGISTRY.JSON"
+          if python3 "$LEAK_ROOT/skill/global-sales-copy-seo-community/scripts/validate_skill.py"; then
+            echo "Validator unexpectedly accepted a reserved filename."
+            exit 1
+          fi

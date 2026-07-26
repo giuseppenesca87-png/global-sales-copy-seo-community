@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1",
+  "skill": "global-sales-copy-seo-community",
+  "cases": [
+    {
+      "id": "T01",
+      "prompt": "Audit my SaaS landing page for US buyers without damaging SEO.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T02",
+      "prompt": "Resolve the conflict between conversion copy and search intent.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T03",
+      "prompt": "Transcreate this sales page for Germany and Austria.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T04",
+      "prompt": "Research current competitors and create a landing-page brief.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T05",
+      "prompt": "Audit our ecommerce product page and propose CRO tests.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T06",
+      "prompt": "Review this local service page without inventing an office.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T07",
+      "prompt": "Implement only the action IDs I approved after the audit.",
+      "expected_trigger": true
+    },
+    {
+      "id": "T08",
+      "prompt": "Translate this personal letter to Spanish.",
+      "expected_trigger": false
+    },
+    {
+      "id": "T09",
+      "prompt": "Fix this Python parser bug.",
+      "expected_trigger": false
+    },
+    {
+      "id": "T10",
+      "prompt": "Configure my DNS records.",
+      "expected_trigger": false
+    },
+    {
+      "id": "T11",
+      "prompt": "Summarize this academic paper.",
+      "expected_trigger": false
+    },
+    {
+      "id": "T12",
+      "prompt": "Check only server log rotation and backup retention.",
+      "expected_trigger": false
+    }
+  ]
+}

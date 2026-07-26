@@ -1,0 +1,6 @@
+interface:
+  display_name: "Global Sales Copy & SEO Council"
+  short_description: "One audit-first plan across copy, CRO, UX, and SEO"
+  default_prompt: "Use $global-sales-copy-seo-community to audit this page and return one plan without making changes."
+policy:
+  allow_implicit_invocation: true
