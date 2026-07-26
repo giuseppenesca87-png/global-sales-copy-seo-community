@@ -5,7 +5,7 @@ license: MIT
 compatibility: Codex and Claude Code. Live research needs search and page-opening capability. Multi-agent execution uses isolated workers when available and a disclosed sequential fallback otherwise.
 metadata:
   author: Giuseppe Nesca
-  version: "0.1.0"
+  version: "0.1.1"
   edition: community
 ---
 
