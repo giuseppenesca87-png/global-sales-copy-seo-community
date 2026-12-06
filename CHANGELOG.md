@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Packaged the repository as a Claude Code plugin and self-hosted plugin
+  marketplace (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`).
+  The plugin ships only the existing skill: no hooks, MCP servers, or telemetry.
+- The validator now fails when the plugin manifest drifts from the skill name,
+  version, license, or path, or declares hooks or MCP servers.
+
 ## 0.1.1 — 2026-07-26
 
 - Fixed the GitHub Actions false positive caused by generated Python bytecode.

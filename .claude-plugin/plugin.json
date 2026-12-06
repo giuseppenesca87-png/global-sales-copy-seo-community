@@ -1,0 +1,13 @@
+{
+  "name": "global-sales-copy-seo-community",
+  "version": "0.1.1",
+  "description": "Audit-first council for websites and landing pages across sales copy, CRO, UX, and on-page SEO. Returns one prioritized plan with stable action IDs and stops before any change until you approve exact actions, target, environment, and rollback. Prompt-only: no hooks, no MCP servers, no telemetry; live research uses only the search tools your session already has.",
+  "author": {
+    "name": "Giuseppe Nesca"
+  },
+  "homepage": "https://github.com/giuseppenesca87-png/global-sales-copy-seo-community",
+  "repository": "https://github.com/giuseppenesca87-png/global-sales-copy-seo-community",
+  "license": "MIT",
+  "keywords": ["seo", "cro", "copywriting", "landing-page", "website-audit", "localization"],
+  "skills": "./skill/"
+}

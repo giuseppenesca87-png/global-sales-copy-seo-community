@@ -1,0 +1,15 @@
+{
+  "name": "global-sales-copy-seo",
+  "owner": {
+    "name": "Giuseppe Nesca"
+  },
+  "description": "Audit-first copy, CRO, UX, and SEO skills by Giuseppe Nesca.",
+  "plugins": [
+    {
+      "name": "global-sales-copy-seo-community",
+      "source": "./",
+      "description": "Audit-first council for websites and landing pages across sales copy, CRO, UX, and on-page SEO. One prioritized plan; no change without explicit approval.",
+      "category": "marketing"
+    }
+  ]
+}

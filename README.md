@@ -84,6 +84,27 @@ single-verdict output and mandatory implementation stop.
 
 ## Install
 
+### Claude Code plugin (recommended for Claude Code)
+
+This repository is also a Claude Code plugin marketplace. In Claude Code:
+
+```text
+/plugin marketplace add giuseppenesca87-png/global-sales-copy-seo-community
+/plugin install global-sales-copy-seo-community@global-sales-copy-seo
+```
+
+On Claude Code 2.1.275 or later, one line does both:
+
+```text
+/plugin install global-sales-copy-seo-community --marketplace giuseppenesca87-png/global-sales-copy-seo-community
+```
+
+The plugin ships the same skill and nothing else: no hooks, no MCP servers, no
+telemetry. Use either the plugin or the script installer below for Claude Code,
+not both, or the skill loads twice.
+
+### Script installer (Codex and Claude Code)
+
 Requirements: Git and Python 3.10 or later.
 
 Clone the repository, then run:
@@ -113,12 +134,22 @@ $global-sales-copy-seo-community Audit this landing page for the US English
 market. Return one plan and do not modify anything.
 ```
 
-Claude Code:
+Claude Code (script installer):
 
 ```text
 /global-sales-copy-seo-community Audit this landing page for the US English
 market. Return one plan and do not modify anything.
 ```
+
+Claude Code (plugin; plugin skills are namespaced):
+
+```text
+/global-sales-copy-seo-community:global-sales-copy-seo-community Audit this
+landing page for the US English market. Return one plan and do not modify anything.
+```
+
+In every runtime the skill can also trigger on its own when a request matches its
+description.
 
 Example approval after reviewing the audit:
 

@@ -225,6 +225,54 @@ def validate_evals() -> list[Issue]:
     return issues
 
 
+def validate_plugin_manifest() -> list[Issue]:
+    """Keep the Claude Code plugin manifests in step with the skill package."""
+    plugin_path = PROJECT_DIR / ".claude-plugin" / "plugin.json"
+    marketplace_path = PROJECT_DIR / ".claude-plugin" / "marketplace.json"
+    issues: list[Issue] = []
+    for path in (plugin_path, marketplace_path):
+        if not path.is_file():
+            issues.append(Issue("error", "PLUGIN_FILE_MISSING", str(path.relative_to(PROJECT_DIR))))
+    if issues:
+        return issues
+
+    plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
+    marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+    skill_text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+    version_match = re.search(r'^[ \t]+version:\s*"?([^"\n]+?)"?\s*$', skill_text, re.MULTILINE)
+    skill_version = version_match.group(1) if version_match else None
+
+    if plugin.get("name") != EXPECTED_NAME:
+        issues.append(Issue("error", "PLUGIN_NAME", f"expected {EXPECTED_NAME!r}, found {plugin.get('name')!r}"))
+    if plugin.get("version") != skill_version:
+        issues.append(
+            Issue(
+                "error",
+                "PLUGIN_VERSION_DRIFT",
+                f"plugin.json {plugin.get('version')!r} != SKILL.md metadata {skill_version!r}",
+            )
+        )
+    if plugin.get("license") != "MIT":
+        issues.append(Issue("error", "PLUGIN_LICENSE", repr(plugin.get("license"))))
+    skills_path = plugin.get("skills")
+    if not isinstance(skills_path, str) or (PROJECT_DIR / skills_path).resolve() != SKILL_DIR.parent:
+        issues.append(Issue("error", "PLUGIN_SKILLS_PATH", repr(skills_path)))
+    for forbidden in ("hooks", "mcpServers"):
+        if forbidden in plugin:
+            issues.append(Issue("error", "PLUGIN_SCOPE", f"{forbidden} is not part of the Community edition"))
+
+    entries = marketplace.get("plugins")
+    entry = next(
+        (item for item in entries if isinstance(item, dict) and item.get("name") == EXPECTED_NAME),
+        None,
+    ) if isinstance(entries, list) else None
+    if entry is None:
+        issues.append(Issue("error", "MARKETPLACE_ENTRY", f"No entry named {EXPECTED_NAME!r}"))
+    elif entry.get("source") != "./":
+        issues.append(Issue("error", "MARKETPLACE_SOURCE", repr(entry.get("source"))))
+    return issues
+
+
 def validate_no_private_corpus() -> list[Issue]:
     issues: list[Issue] = []
     for path in PROJECT_DIR.rglob("*"):
@@ -261,6 +309,7 @@ def main() -> int:
         validate_openai_metadata,
         validate_invariants,
         validate_evals,
+        validate_plugin_manifest,
         validate_no_private_corpus,
     ):
         try:
